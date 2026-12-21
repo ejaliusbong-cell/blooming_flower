@@ -246,7 +246,7 @@ export function generateVideoBloomSprites(
 
 /**
  * Version 2: Flower Bomb Explosion
- * Tight trembling core at center detonates radially across 100% of the screen,
+ * Spontaneously detonates radially from center at t=0 across 100% of the screen,
  * covering every corner in a dense floral explosion curtain.
  */
 export function generateFlowerBombSprites(
@@ -307,7 +307,7 @@ export function generateFlowerBombSprites(
       alpha: 0,
       targetAlpha: asset.opacity ?? 0.98,
       depth: layerDepth,
-      delay: 0.34 + (1 - distNorm) * 0.12 + Math.random() * 0.1,
+      delay: (1 - distNorm) * 0.08 + Math.random() * 0.06,
       duration: 1.25 + (1 - layerDepth) * 0.45 + Math.random() * 0.22,
       spinAmount: spinDir * (2.2 + layerDepth * 2.2 + Math.random() * 1.4),
     };

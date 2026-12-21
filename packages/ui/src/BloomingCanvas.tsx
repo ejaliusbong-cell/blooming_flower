@@ -150,26 +150,7 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
       });
 
       if (mode === "bomb") {
-        // Anticipation implosion pulse at center before radial blast
-        tl.to(
-          bombFxRef.current,
-          {
-            pulseScale: 0.72,
-            duration: 0.28,
-            ease: "power2.in",
-          },
-          0
-        );
-        tl.to(
-          bombFxRef.current,
-          {
-            pulseScale: 1,
-            duration: 0.2,
-            ease: "back.out(2)",
-          },
-          0.32
-        );
-
+        // Spontaneous shockwave and immediate radial blast at t=0
         const maxShock = Math.hypot(width, height) * 0.58;
         tl.fromTo(
           bombFxRef.current,
@@ -180,30 +161,8 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
             duration: 0.95,
             ease: "power3.out",
           },
-          0.34
+          0
         );
-
-        // Pre-seed up to 24 center-most sprites for the trembling core bud before blast
-        let seeded = 0;
-        const cx = width / 2;
-        const cy = height / 2;
-        for (let i = 0; i < sprites.length && seeded < 24; i++) {
-          const s = sprites[i];
-          if (Math.hypot(s.targetX - cx, s.targetY - cy) < Math.min(width, height) * 0.28) {
-            seeded++;
-            tl.to(
-              s,
-              {
-                scale: s.targetScale * 0.34,
-                alpha: 0.95,
-                rotation: s.spinAmount * 0.12,
-                duration: 0.28,
-                ease: "power2.out",
-              },
-              0
-            );
-          }
-        }
 
         // Detonate all sprites radially with expo.out deceleration
         for (let i = 0; i < sprites.length; i++) {
