@@ -158,13 +158,13 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
           {
             shockwaveRadius: maxShock,
             shockwaveAlpha: 0,
-            duration: 0.95,
+            duration: 1.25,
             ease: "power3.out",
           },
           0
         );
 
-        // Detonate all sprites radially with expo.out deceleration
+        // Detonate all sprites radially with smooth power4.out deceleration
         for (let i = 0; i < sprites.length; i++) {
           const s = sprites[i];
 
@@ -174,7 +174,7 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
               x: s.targetX,
               y: s.targetY,
               duration: s.duration,
-              ease: "expo.out",
+              ease: "power4.out",
             },
             s.delay
           );
@@ -203,7 +203,7 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
             s,
             {
               alpha: s.targetAlpha,
-              duration: 0.24,
+              duration: 0.28,
               ease: "power1.out",
             },
             s.delay
