@@ -154,17 +154,18 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
         const maxShock = Math.hypot(width, height) * 0.62;
         tl.fromTo(
           bombFxRef.current,
-          { shockwaveRadius: 16, shockwaveAlpha: 0.45 },
+          { shockwaveRadius: 16, shockwaveAlpha: 0.42 },
           {
             shockwaveRadius: maxShock,
             shockwaveAlpha: 0,
-            duration: 1.35,
-            ease: "power2.inOut",
+            duration: 1.85,
+            ease: "power3.inOut",
           },
           0
         );
 
-        // Detonate sprites in curved slow -> fast peak -> slow circular waves
+        // Detonate sprites in curved slow -> fast peak -> slow circular waves,
+        // keeping rotation synchronized with the exact same velocity curve.
         for (let i = 0; i < sprites.length; i++) {
           const s = sprites[i];
 
@@ -173,6 +174,7 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
             {
               x: s.targetX,
               y: s.targetY,
+              rotation: s.spinAmount,
               duration: s.duration,
               ease: "power3.inOut",
             },
@@ -183,18 +185,8 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
             s,
             {
               scale: s.targetScale,
-              duration: s.duration * 0.78,
-              ease: "back.out(1.22)",
-            },
-            s.delay
-          );
-
-          tl.to(
-            s,
-            {
-              rotation: s.spinAmount,
-              duration: s.duration * 0.88,
-              ease: "power2.out",
+              duration: s.duration * 0.9,
+              ease: "power2.inOut",
             },
             s.delay
           );
@@ -203,8 +195,8 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
             s,
             {
               alpha: s.targetAlpha,
-              duration: 0.24,
-              ease: "power1.out",
+              duration: 0.34,
+              ease: "power1.inOut",
             },
             s.delay
           );
