@@ -1,0 +1,14 @@
+{
+  "name": "flower-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspaces --if-present",
+    "preview": "npm run preview --workspace=apps/web"
+  }
+}
