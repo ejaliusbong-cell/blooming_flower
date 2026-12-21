@@ -307,6 +307,11 @@ export function generateFlowerBombSprites(
     const startX = cx + Math.cos(angle) * startRadius;
     const startY = cy + Math.sin(angle) * startRadius;
 
+    // Curved S-velocity timing: slow start -> high-speed peak burst in middle -> slow settle
+    const u = Math.min(1, Math.max(0, normDist / 1.05));
+    const curvedDelayProgress =
+      u < 0.5 ? 0.5 * Math.pow(2 * u, 0.36) : 1 - 0.5 * Math.pow(2 * (1 - u), 0.36);
+
     return {
       id: i,
       assetIndex,
@@ -325,9 +330,8 @@ export function generateFlowerBombSprites(
       alpha: 0,
       targetAlpha: asset.opacity ?? 0.98,
       depth: layerDepth,
-      // Progressive circular wave (~1.2s sweep, ~3.5x faster than Classic Bloom)
-      delay: Math.pow(normDist, 0.9) * 1.18 + Math.random() * 0.05,
-      duration: 0.92 + (1 - layerDepth) * 0.28 + Math.random() * 0.16,
+      delay: curvedDelayProgress * 1.05 + Math.random() * 0.04,
+      duration: 0.88 + (1 - layerDepth) * 0.24 + Math.random() * 0.14,
       spinAmount: spinDir * (2.0 + layerDepth * 2.0 + Math.random() * 1.2),
     };
   });
