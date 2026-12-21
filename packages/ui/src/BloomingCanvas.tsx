@@ -196,7 +196,7 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
               {
                 scale: s.targetScale * 0.34,
                 alpha: 0.95,
-                rotation: s.rotation + s.spinAmount * 0.12,
+                rotation: s.spinAmount * 0.12,
                 duration: 0.28,
                 ease: "power2.out",
               },
@@ -208,7 +208,6 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
         // Detonate all sprites radially with expo.out deceleration
         for (let i = 0; i < sprites.length; i++) {
           const s = sprites[i];
-          const targetRot = s.rotation + s.spinAmount;
 
           tl.to(
             s,
@@ -234,9 +233,9 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
           tl.to(
             s,
             {
-              rotation: targetRot,
-              duration: s.duration * 1.15,
-              ease: "power3.out",
+              rotation: s.spinAmount,
+              duration: s.duration * 0.85,
+              ease: "power2.out",
             },
             s.delay
           );
@@ -255,7 +254,6 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
         // Version 1: Classic Video Bloom (smooth concentric outward blooming + continuous rotation)
         for (let i = 0; i < sprites.length; i++) {
           const s = sprites[i];
-          const targetRot = s.rotation + s.spinAmount;
 
           tl.to(
             s,
@@ -281,8 +279,8 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
           tl.to(
             s,
             {
-              rotation: targetRot,
-              duration: s.duration * 1.2,
+              rotation: s.spinAmount,
+              duration: s.duration * 0.9,
               ease: "power2.out",
             },
             s.delay
@@ -344,11 +342,11 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
         const effectiveAlpha = s.alpha * stageAlpha;
         if (effectiveAlpha <= 0.005 || s.scale <= 0.005) continue;
 
-        // Continuous organic rotation even after bloom settles
-        s.rotation += s.idleSpin * dt;
+        // Continuous organic rotation runs uninterrupted from t=0 alongside GSAP's entrance spin
+        s.idleAngle += s.idleSpin * dt;
 
         let drawScale = s.scale;
-        let drawRot = s.rotation;
+        let drawRot = s.idleAngle + s.rotation;
 
         if (mode === "bomb" && fx.pulseScale !== 1 && !isFadingRef.current) {
           drawScale *= fx.pulseScale;

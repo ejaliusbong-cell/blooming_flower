@@ -28,9 +28,11 @@ export interface FlowerSprite {
   targetScale: number;
   /** Base pixel size before scale. */
   baseSize: number;
-  /** Current animated rotation in radians. */
+  /** Entrance rotation offset animated by GSAP (radians). */
   rotation: number;
-  /** Continuous slow idle rotation speed (rad/sec). */
+  /** Independent continuous base angle updated every frame so rotation never stalls. */
+  idleAngle: number;
+  /** Continuous rotation speed (rad/sec). */
   idleSpin: number;
   /** Current animated opacity. */
   alpha: number;
@@ -225,14 +227,15 @@ export function generateVideoBloomSprites(
       scale: 0,
       targetScale,
       baseSize: baseUnit,
-      rotation: initialRot,
-      idleSpin: spinDir * (0.04 + Math.random() * 0.08),
+      rotation: 0,
+      idleAngle: initialRot,
+      idleSpin: spinDir * (0.24 + Math.random() * 0.24),
       alpha: 0,
       targetAlpha: asset.opacity ?? 0.98,
       depth: depthBase + Math.random() * 0.08,
       delay,
       duration: isInitialCluster ? 0.8 : 0.95 + Math.random() * 0.4,
-      spinAmount: spinDir * (0.6 + Math.random() * 0.9),
+      spinAmount: spinDir * (1.1 + Math.random() * 1.2),
     };
   });
 
@@ -298,14 +301,15 @@ export function generateFlowerBombSprites(
       scale: 0,
       targetScale,
       baseSize: baseUnit,
-      rotation: initialRot,
-      idleSpin: spinDir * (0.04 + Math.random() * 0.1),
+      rotation: 0,
+      idleAngle: initialRot,
+      idleSpin: spinDir * (0.28 + Math.random() * 0.28),
       alpha: 0,
       targetAlpha: asset.opacity ?? 0.98,
       depth: layerDepth,
       delay: 0.34 + (1 - distNorm) * 0.12 + Math.random() * 0.1,
       duration: 1.25 + (1 - layerDepth) * 0.45 + Math.random() * 0.22,
-      spinAmount: spinDir * (1.8 + layerDepth * 2.4 + Math.random() * 1.2),
+      spinAmount: spinDir * (2.2 + layerDepth * 2.2 + Math.random() * 1.4),
     };
   });
 
