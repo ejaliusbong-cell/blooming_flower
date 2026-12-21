@@ -150,21 +150,21 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
       });
 
       if (mode === "bomb") {
-        // Spontaneous shockwave and immediate radial blast at t=0
-        const maxShock = Math.hypot(width, height) * 0.58;
+        // Circular shockwave and progressive radial wave explosion from center
+        const maxShock = Math.hypot(width, height) * 0.62;
         tl.fromTo(
           bombFxRef.current,
-          { shockwaveRadius: 12, shockwaveAlpha: 0.45 },
+          { shockwaveRadius: 16, shockwaveAlpha: 0.45 },
           {
             shockwaveRadius: maxShock,
             shockwaveAlpha: 0,
-            duration: 1.25,
-            ease: "power3.out",
+            duration: 1.4,
+            ease: "power2.out",
           },
           0
         );
 
-        // Detonate all sprites radially with smooth power4.out deceleration
+        // Detonate sprites in fast progressive circular waves
         for (let i = 0; i < sprites.length; i++) {
           const s = sprites[i];
 
@@ -174,7 +174,7 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
               x: s.targetX,
               y: s.targetY,
               duration: s.duration,
-              ease: "power4.out",
+              ease: "power3.out",
             },
             s.delay
           );
@@ -183,7 +183,7 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
             s,
             {
               scale: s.targetScale,
-              duration: s.duration * 0.65,
+              duration: s.duration * 0.78,
               ease: "back.out(1.22)",
             },
             s.delay
@@ -193,7 +193,7 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
             s,
             {
               rotation: s.spinAmount,
-              duration: s.duration * 0.85,
+              duration: s.duration * 0.88,
               ease: "power2.out",
             },
             s.delay
@@ -203,7 +203,7 @@ export const BloomingCanvas: React.FC<BloomingCanvasProps> = ({
             s,
             {
               alpha: s.targetAlpha,
-              duration: 0.28,
+              duration: 0.24,
               ease: "power1.out",
             },
             s.delay

@@ -246,8 +246,8 @@ export function generateVideoBloomSprites(
 
 /**
  * Version 2: Flower Bomb Explosion
- * Spontaneously detonates radially from center at t=0 across 100% of the screen,
- * covering every corner in a dense floral explosion curtain.
+ * Progressive circular radial explosion: expands outward in fast round waves
+ * from the center (never all at once) until 100% of the viewport is filled.
  */
 export function generateFlowerBombSprites(
   width: number,
@@ -261,7 +261,23 @@ export function generateFlowerBombSprites(
 
   const points = generateFullScreenPoints(width, height, baseUnit);
 
-  const sprites: FlowerSprite[] = points.map((pt, i) => {
+  // Sort strictly by circular radial distance from center (+ subtle organic variance)
+  // so the explosion forms an expanding circle and spawns progressively without lag.
+  const ranked = points
+    .map((pt) => {
+      const dist = Math.hypot(pt.x - cx, pt.y - cy);
+      const normDist = Math.min(1.05, dist / maxDist);
+      return {
+        pt,
+        dist,
+        normDist,
+        waveOrder: normDist + (Math.random() - 0.5) * 0.04,
+      };
+    })
+    .sort((a, b) => a.waveOrder - b.waveOrder);
+
+  const sprites: FlowerSprite[] = ranked.map((entry, i) => {
+    const { pt, dist, normDist } = entry;
     const assetIndex = pickWeightedAssetIndex(assets);
     const asset = assets[assetIndex];
 
@@ -284,10 +300,12 @@ export function generateFlowerBombSprites(
     const spinDir = Math.random() > 0.5 ? 1 : -1;
 
     const angle = Math.atan2(pt.y - cy, pt.x - cx);
-    const distNorm = Math.min(1, Math.hypot(pt.x - cx, pt.y - cy) / maxDist);
-    const coreRadius = 4 + Math.random() * 20;
-    const startX = cx + Math.cos(angle) * coreRadius;
-    const startY = cy + Math.sin(angle) * coreRadius;
+    // Launch each circular wave outward from an inner ring offset so sprites
+    // never pile up at (cx, cy) simultaneously while still bursting radially.
+    const launchTravel = Math.min(dist, 140 + normDist * 150);
+    const startRadius = Math.max(0, dist - launchTravel);
+    const startX = cx + Math.cos(angle) * startRadius;
+    const startY = cy + Math.sin(angle) * startRadius;
 
     return {
       id: i,
@@ -307,9 +325,10 @@ export function generateFlowerBombSprites(
       alpha: 0,
       targetAlpha: asset.opacity ?? 0.98,
       depth: layerDepth,
-      delay: (1 - distNorm) * 0.14 + Math.random() * 0.08,
-      duration: 1.65 + (1 - layerDepth) * 0.55 + Math.random() * 0.25,
-      spinAmount: spinDir * (2.2 + layerDepth * 2.2 + Math.random() * 1.4),
+      // Progressive circular wave (~1.2s sweep, ~3.5x faster than Classic Bloom)
+      delay: Math.pow(normDist, 0.9) * 1.18 + Math.random() * 0.05,
+      duration: 0.92 + (1 - layerDepth) * 0.28 + Math.random() * 0.16,
+      spinAmount: spinDir * (2.0 + layerDepth * 2.0 + Math.random() * 1.2),
     };
   });
 
