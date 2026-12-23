@@ -76,3 +76,44 @@
   border-radius: 999px;
   background: #e5989b;
 }
+
+.flower-picker {
+  position: absolute;
+  z-index: 40;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.28rem;
+  border: 1px solid var(--border);
+  border-radius: 1.4rem;
+  background: var(--dock-bg);
+  box-shadow: var(--dock-shadow);
+  backdrop-filter: blur(14px);
+}
+
+.flower-picker select {
+  min-height: 2.25rem;
+  padding-inline: 0.6rem;
+  border: 0;
+  border-radius: 1rem;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.flower-picker select + select {
+  background: var(--pill-bg);
+  color: var(--pill-fg);
+}
+
+@media (max-width: 960px) {
+  .flower-picker ~ .bloom-click-hint {
+    top: auto;
+    bottom: 4.9rem;
+  }
+}
