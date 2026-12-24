@@ -8,6 +8,7 @@ import { BloomMode, DEFAULT_FLOWERS, formatSiteTitle } from "@flower/utils";
 const specificFlowers = [
   { id: "lily-cream", label: "Lily Casablanca Putih" },
   { id: "sunflower-warm", label: "Sunflower" },
+  { id: "rose-peach", label: "Mawar" },
 ].map((flower) => ({
   ...flower,
   assets: DEFAULT_FLOWERS.filter((asset) => asset.id === flower.id),
