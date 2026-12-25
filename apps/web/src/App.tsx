@@ -9,6 +9,7 @@ const specificFlowers = [
   { id: "lily-cream", label: "Lily Casablanca Putih" },
   { id: "sunflower-warm", label: "Sunflower" },
   { id: "rose-peach", label: "Mawar" },
+  { id: "daisy-white", label: "Daisy Putih" },
 ].map((flower) => ({
   ...flower,
   assets: DEFAULT_FLOWERS.filter((asset) => asset.id === flower.id),
