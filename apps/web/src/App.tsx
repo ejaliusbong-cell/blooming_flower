@@ -4,19 +4,25 @@ import gsap from "gsap";
 import Lenis from "lenis";
 import { BloomControls, BloomingCanvas } from "@flower/ui";
 import { BloomMode, DEFAULT_FLOWERS, formatSiteTitle } from "@flower/utils";
+import { FlowerSelect } from "./FlowerSelect";
+
+const categories = [
+  { id: "random", label: "Random Flower" },
+  { id: "specific", label: "Spesifik Flower" },
+];
 
 const specificFlowers = [
   { id: "lily-cream", label: "Lily Casablanca Putih" },
   { id: "sunflower-warm", label: "Sunflower" },
   { id: "rose-peach", label: "Mawar" },
   { id: "daisy-white", label: "Daisy Putih" },
-].map((flower) => ({
-  ...flower,
-  assets: DEFAULT_FLOWERS.filter((asset) => asset.id === flower.id),
-}));
+].map((flower) => {
+  const assets = DEFAULT_FLOWERS.filter((asset) => asset.id === flower.id);
+  return { ...flower, assets, preview: assets[0].src };
+});
 
 export const App: React.FC = () => {
-  const [category, setCategory] = useState<"random" | "specific">("random");
+  const [category, setCategory] = useState(categories[0]);
   const [flower, setFlower] = useState(specificFlowers[0]);
   const [mode, setMode] = useState<BloomMode>("video");
   const [replayKey, setReplayKey] = useState(0);
@@ -79,33 +85,25 @@ export const App: React.FC = () => {
     <main className="app-shell">
       <section className="bloom-viewport" aria-label="Digital flower blooming stage">
         <nav className="flower-picker" aria-label="Pilihan bunga">
-          <select
-            aria-label="Kategori bunga"
+          <FlowerSelect
+            label="Kategori bunga"
+            options={categories}
             value={category}
-            onChange={(event) => {
-              setCategory(event.target.value === "specific" ? "specific" : "random");
+            onChange={(next) => {
+              setCategory(next);
               resetStage();
             }}
-          >
-            <option value="random">Random Flower</option>
-            <option value="specific">Spesifik Flower</option>
-          </select>
-          {category === "specific" && (
-            <select
-              aria-label="Jenis bunga"
-              value={flower.id}
-              onChange={(event) => {
-                const next = specificFlowers.find((item) => item.id === event.target.value);
-                if (next) {
-                  setFlower(next);
-                  resetStage();
-                }
+          />
+          {category.id === "specific" && (
+            <FlowerSelect
+              label="Jenis bunga"
+              options={specificFlowers}
+              value={flower}
+              onChange={(next) => {
+                setFlower(next);
+                resetStage();
               }}
-            >
-              {specificFlowers.map((item) => (
-                <option key={item.id} value={item.id}>{item.label}</option>
-              ))}
-            </select>
+            />
           )}
         </nav>
         <div className="bloom-underlay">
@@ -125,8 +123,8 @@ export const App: React.FC = () => {
 
         <div className="bloom-canvas-layer">
           <BloomingCanvas
-            key={category === "random" ? "random" : flower.id}
-            assets={category === "specific" ? flower.assets : undefined}
+            key={category.id === "random" ? "random" : flower.id}
+            assets={category.id === "specific" ? flower.assets : undefined}
             mode={mode}
             replayKey={replayKey}
             fadeOutOnClick

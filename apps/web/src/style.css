@@ -79,41 +79,180 @@
 
 .flower-picker {
   position: absolute;
-  z-index: 40;
+  z-index: 41;
   top: 1rem;
   left: 1rem;
   display: flex;
-  flex-wrap: wrap;
   gap: 0.25rem;
   max-width: calc(100% - 2rem);
-  padding: 0.28rem;
+  padding: 0.32rem;
   border: 1px solid var(--border);
-  border-radius: 1.4rem;
+  border-radius: 999px;
   background: var(--dock-bg);
   box-shadow: var(--dock-shadow);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
-.flower-picker select {
-  min-height: 2.25rem;
-  padding-inline: 0.6rem;
+/* Dismiss an open menu before a tap can fade the canvas. */
+.flower-picker:has([aria-expanded="true"])::before {
+  content: "";
+  position: absolute;
+  inset: -100vmax;
+  z-index: -1;
+}
+
+.flower-select {
+  position: relative;
+  min-width: 0;
+}
+
+.flower-trigger,
+.flower-options li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.5rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.flower-trigger {
+  max-width: 100%;
+  padding: 0.3rem 1rem;
   border: 0;
-  border-radius: 1rem;
   background: transparent;
   color: var(--fg);
   font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
+  text-align: left;
 }
 
-.flower-picker select + select {
+.flower-trigger:hover,
+.flower-trigger[aria-expanded="true"] {
+  background: rgb(24 24 27 / 7%);
+}
+
+.flower-trigger:focus-visible {
+  outline: 2px solid #b5838d;
+  outline-offset: 2px;
+}
+
+.flower-trigger::after {
+  content: "";
+  flex: none;
+  width: 0.42rem;
+  height: 0.42rem;
+  margin: -0.18rem 0.1rem 0 0.25rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  opacity: 0.75;
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+}
+
+.flower-trigger[aria-expanded="true"]::after {
+  transform: translateY(0.18rem) rotate(225deg);
+}
+
+.flower-select + .flower-select .flower-trigger {
+  padding-left: 0.45rem;
   background: var(--pill-bg);
   color: var(--pill-fg);
 }
 
-@media (max-width: 960px) {
+.flower-select img {
+  width: 1.7rem;
+  height: 1.7rem;
+  object-fit: contain;
+  flex: none;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 16%));
+}
+
+.flower-options {
+  position: absolute;
+  top: calc(100% + 0.85rem);
+  left: -0.32rem;
+  width: max-content;
+  min-width: 100%;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 6rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 1.45rem;
+  background: rgb(255 255 255 / 97%);
+  box-shadow: var(--dock-shadow);
+}
+
+.flower-select + .flower-select .flower-options {
+  left: auto;
+  right: -0.32rem;
+}
+
+.flower-options li {
+  padding: 0.45rem 0.8rem;
+}
+
+.flower-options .is-active {
+  background: #f4edef;
+}
+
+.flower-options li::after {
+  content: "";
+  flex: none;
+  width: 0.32rem;
+  height: 0.62rem;
+  margin: -0.14rem 0.2rem 0 auto;
+  border: solid transparent;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.flower-options [aria-selected="true"]::after {
+  border-color: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flower-options {
+    animation: flower-open 160ms ease-out;
+  }
+
+  @keyframes flower-open {
+    from { opacity: 0; transform: translateY(-0.35rem); }
+  }
+}
+
+@media (max-width: 1040px) {
   .flower-picker ~ .bloom-click-hint {
     top: auto;
     bottom: 4.9rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .flower-picker {
+    left: 0.6rem;
+    max-width: calc(100% - 1.2rem);
+    font-size: 0.78rem;
+  }
+
+  .flower-trigger {
+    gap: 0.32rem;
+    padding-inline: 0.65rem;
+  }
+
+  .flower-select:first-child {
+    flex: none;
+  }
+
+  .flower-trigger img {
+    width: 1.4rem;
+    height: 1.4rem;
   }
 }
