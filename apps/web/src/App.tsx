@@ -16,6 +16,13 @@ const specificFlowers = [
   { id: "sunflower-warm", label: "Sunflower" },
   { id: "rose-peach", label: "Mawar" },
   { id: "daisy-white", label: "Daisy Putih" },
+  { id: "dahlia-lavender", label: "Dahlia Ungu Muda" },
+  { id: "orchid-pink", label: "Anggrek Merah Muda" },
+  { id: "forgetmenot-blue", label: "Forget-me-not Biru" },
+  { id: "pansy-white-purple", label: "Pansy Putih Ungu" },
+  { id: "narcissus-cream", label: "Narcissus" },
+  { id: "anemone-lavender", label: "Anemone Ungu" },
+  { id: "clematis-purple", label: "Clematis Ungu" },
 ].map((flower) => {
   const assets = DEFAULT_FLOWERS.filter((asset) => asset.id === flower.id);
   return { ...flower, assets, preview: assets[0].src };
